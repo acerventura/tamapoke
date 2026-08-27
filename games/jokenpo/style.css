@@ -1,0 +1,354 @@
+/* Jokenpô — estilos específicos do minijogo, construídos sobre shared/styles.css */
+
+.jk-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-3) var(--space-5);
+}
+
+.jk-header {
+  width: 100%;
+  max-width: 640px;
+  text-align: center;
+  position: relative;
+}
+
+.jk-back {
+  display: inline-block;
+  color: var(--color-text-dim);
+  text-decoration: none;
+  font-size: 0.9rem;
+  margin-bottom: var(--space-2);
+}
+.jk-back:hover { color: var(--color-text); }
+
+.jk-header h1 {
+  font-family: var(--font-display);
+  margin: 0;
+  font-size: 2rem;
+}
+
+.jk-subtitle {
+  color: var(--color-text-dim);
+  margin: var(--space-1) 0 0;
+}
+
+.jk-arena {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* ---------- Fighters ---------- */
+
+.jk-fighters {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.jk-fighter {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  position: relative;
+}
+
+.jk-vs {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-text-dim);
+  padding-bottom: var(--space-4);
+  font-size: 1.1rem;
+}
+
+.jk-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-text-dim);
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+}
+
+.jk-bubble {
+  min-width: 2.4rem;
+  height: 2.4rem;
+  padding: 0 var(--space-1);
+  border-radius: 50%;
+  background: var(--color-surface);
+  border: 2px solid var(--color-text-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.jk-bubble.jk-bubble-fill {
+  border-radius: var(--radius-md);
+  width: auto;
+}
+
+/* ---------- Monster base shape ---------- */
+
+.jk-monster {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: jk-idle 2.4s ease-in-out infinite;
+}
+
+@keyframes jk-idle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.jk-body {
+  position: relative;
+  width: 76px;
+  height: 66px;
+  border-radius: 50% 50% 46% 46% / 60% 60% 40% 40%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.jk-charmander .jk-body { background: var(--color-charmander); }
+.jk-squirtle .jk-body { background: var(--color-squirtle); }
+
+.jk-belly {
+  position: absolute;
+  bottom: 6px;
+  width: 40px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.jk-eyes {
+  position: absolute;
+  top: 16px;
+  display: flex;
+  gap: 14px;
+}
+
+.jk-eye {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #1e1b2e;
+}
+
+/* Charmander tail + flame */
+.jk-tail {
+  position: absolute;
+  right: -14px;
+  bottom: 4px;
+  width: 22px;
+  height: 30px;
+}
+
+.jk-tail::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 14px;
+  height: 26px;
+  background: var(--color-charmander);
+  border-radius: 40% 60% 50% 50% / 60% 60% 40% 40%;
+}
+
+.jk-flame {
+  position: absolute;
+  top: -10px;
+  left: 2px;
+  width: 12px;
+  height: 16px;
+  background: var(--color-accent);
+  border-radius: 50% 50% 50% 0%;
+  transform: rotate(45deg);
+  animation: jk-flicker 0.6s ease-in-out infinite alternate;
+  box-shadow: 0 0 8px 1px var(--color-accent);
+}
+
+@keyframes jk-flicker {
+  from { transform: rotate(40deg) scale(1); }
+  to { transform: rotate(50deg) scale(1.15); }
+}
+
+/* Squirtle shell */
+.jk-shell {
+  position: absolute;
+  bottom: -6px;
+  width: 50px;
+  height: 34px;
+  background: var(--color-charmander-dark);
+  border-radius: 50%;
+  z-index: -1;
+  opacity: 0.9;
+}
+
+/* ---------- Battle animations ---------- */
+
+.jk-monster.jk-attack {
+  animation: jk-attack 0.5s ease;
+}
+
+@keyframes jk-attack {
+  0% { transform: translateX(0) scale(1); }
+  40% { transform: translateX(var(--jk-attack-dir, 14px)) scale(1.08); }
+  100% { transform: translateX(0) scale(1); }
+}
+
+#player-fighter .jk-monster.jk-attack { --jk-attack-dir: 18px; }
+#cpu-fighter .jk-monster.jk-attack { --jk-attack-dir: -18px; }
+
+.jk-monster.jk-hit {
+  animation: jk-hit 0.5s ease;
+}
+
+@keyframes jk-hit {
+  0%, 100% { transform: translateX(0); filter: none; }
+  20% { transform: translateX(-6px); filter: brightness(1.8) saturate(2) hue-rotate(-20deg); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); filter: brightness(1.4); }
+  80% { transform: translateX(4px); }
+}
+
+.jk-fighter.jk-winner .jk-label { color: var(--color-success); }
+.jk-fighter.jk-loser .jk-monster { opacity: 0.6; }
+
+/* ---------- Round message ---------- */
+
+.jk-round-message {
+  text-align: center;
+  min-height: 1.4em;
+  font-weight: 700;
+  font-family: var(--font-display);
+  margin: 0;
+}
+
+.jk-round-message.jk-win { color: var(--color-success); }
+.jk-round-message.jk-lose { color: var(--color-danger); }
+.jk-round-message.jk-tie { color: var(--color-accent); }
+
+/* ---------- Scoreboard ---------- */
+
+.jk-scoreboard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
+}
+
+.jk-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex: 1;
+}
+
+.jk-score-label {
+  font-size: 0.75rem;
+  color: var(--color-text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.jk-score-value {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.jk-score-player .jk-score-value { color: var(--color-charmander); }
+.jk-score-cpu .jk-score-value { color: var(--color-squirtle); }
+.jk-score-round .jk-score-value { font-size: 1.1rem; color: var(--color-text-dim); }
+
+/* ---------- Controls ---------- */
+
+.jk-controls {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: center;
+}
+
+.jk-move-btn {
+  flex: 1;
+  max-width: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.jk-move-icon {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.jk-move-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* ---------- Result overlay ---------- */
+
+.jk-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 8, 20, 0.72);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3);
+  z-index: 10;
+}
+
+.jk-overlay.jk-visible {
+  display: flex;
+}
+
+.jk-result-card {
+  text-align: center;
+  max-width: 360px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.jk-result-card h2 {
+  font-family: var(--font-display);
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.jk-result-card p {
+  margin: 0;
+  color: var(--color-text-dim);
+}
+
+@media (max-width: 420px) {
+  .jk-monster { width: 76px; height: 76px; }
+  .jk-body { width: 60px; height: 52px; }
+  .jk-move-icon { font-size: 1.4rem; }
+  .jk-header h1 { font-size: 1.6rem; }
+}

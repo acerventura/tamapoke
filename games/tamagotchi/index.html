@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tamagotchi — Pokegotchi</title>
+  <link rel="stylesheet" href="../../shared/styles.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game">
+    <header class="game-header">
+      <a class="back-link" href="../../index.html">← Voltar ao hub</a>
+      <h1>🔥 Charflame</h1>
+      <p class="stage-label" id="stageLabel">Estágio: Bebê</p>
+    </header>
+
+    <section class="pet-card card">
+      <div class="pet-stage" id="petStage">
+        <!-- Criatura desenhada em SVG puro, sem assets externos -->
+        <svg id="petSvg" class="pet" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Criaturinha de estimação">
+          <!-- sombra -->
+          <ellipse class="shadow" cx="100" cy="178" rx="45" ry="8" />
+
+          <!-- cauda com chama -->
+          <path class="tail" d="M 138 130 C 168 122 180 96 172 74 C 188 84 196 108 182 128 C 172 142 154 146 138 130 Z" />
+          <g class="flame" transform="translate(172,72)">
+            <path class="flame-outer" d="M0 30 C -14 18 -10 2 0 -14 C 10 2 14 18 0 30 Z" />
+            <path class="flame-inner" d="M0 22 C -7 13 -5 2 0 -7 C 5 2 7 13 0 22 Z" />
+          </g>
+
+          <!-- corpo -->
+          <ellipse class="body" cx="96" cy="120" rx="52" ry="46" />
+          <ellipse class="belly" cx="96" cy="134" rx="30" ry="24" />
+
+          <!-- pernas -->
+          <ellipse class="leg" cx="70" cy="164" rx="14" ry="10" />
+          <ellipse class="leg" cx="122" cy="164" rx="14" ry="10" />
+
+          <!-- cabeça -->
+          <circle class="head" cx="90" cy="76" r="44" />
+
+          <!-- olhos abertos -->
+          <g class="eyes-open">
+            <ellipse class="eye" cx="74" cy="72" rx="8" ry="10" />
+            <ellipse class="eye" cx="106" cy="72" rx="8" ry="10" />
+            <circle class="eye-shine" cx="76" cy="68" r="2.5" />
+            <circle class="eye-shine" cx="108" cy="68" r="2.5" />
+          </g>
+          <!-- olhos fechados (dormindo / feliz-piscando) -->
+          <g class="eyes-closed">
+            <path d="M 66 72 Q 74 78 82 72" />
+            <path d="M 98 72 Q 106 78 114 72" />
+          </g>
+          <!-- olhos tristes/doente (espiral simplificada) -->
+          <g class="eyes-sick">
+            <path d="M 68 66 Q 74 74 80 66 Q 74 78 68 74" />
+            <path d="M 100 66 Q 106 74 112 66 Q 106 78 100 74" />
+          </g>
+
+          <!-- sobrancelhas de fome/irritação -->
+          <g class="eyebrows">
+            <path d="M 64 58 L 82 64" />
+            <path d="M 116 58 L 98 64" />
+          </g>
+
+          <!-- boca feliz -->
+          <path class="mouth-happy" d="M 76 96 Q 90 108 104 96" />
+          <!-- boca neutra -->
+          <path class="mouth-neutral" d="M 78 98 L 102 98" />
+          <!-- boca de fome (aberta) -->
+          <path class="mouth-hungry" d="M 82 94 Q 90 110 98 94 Q 90 100 82 94 Z" />
+          <!-- boca doente (ondulada) -->
+          <path class="mouth-sick" d="M 78 98 Q 84 92 90 98 Q 96 104 102 98" />
+
+          <!-- bochechas -->
+          <ellipse class="cheek" cx="62" cy="86" rx="7" ry="5" />
+          <ellipse class="cheek" cx="118" cy="86" rx="7" ry="5" />
+
+          <!-- zzz de sono -->
+          <text class="zzz" x="140" y="40">Z z z</text>
+
+          <!-- gotas de suor (doente) -->
+          <path class="sweat" d="M 128 44 C 132 50 132 56 128 58 C 124 56 124 50 128 44 Z" />
+        </svg>
+      </div>
+      <p class="mood-caption" id="moodCaption">Ele parece feliz!</p>
+    </section>
+
+    <section class="stats card">
+      <div class="stat-row">
+        <label for="hungerBar">🍖 Fome</label>
+        <div class="bar-track"><div class="bar-fill hunger" id="hungerBar"></div></div>
+        <span class="bar-value" id="hungerValue">100</span>
+      </div>
+      <div class="stat-row">
+        <label for="energyBar">⚡ Energia</label>
+        <div class="bar-track"><div class="bar-fill energy" id="energyBar"></div></div>
+        <span class="bar-value" id="energyValue">100</span>
+      </div>
+      <div class="stat-row">
+        <label for="moodBar">😊 Humor</label>
+        <div class="bar-track"><div class="bar-fill mood" id="moodBar"></div></div>
+        <span class="bar-value" id="moodValue">100</span>
+      </div>
+      <div class="stat-row">
+        <label for="ageBar">⏳ Idade</label>
+        <div class="bar-track"><div class="bar-fill age" id="ageBar"></div></div>
+        <span class="bar-value" id="ageValue">0</span>
+      </div>
+    </section>
+
+    <section class="actions">
+      <button class="btn" id="feedBtn" type="button">🍖 Alimentar</button>
+      <button class="btn" id="playBtn" type="button">🎾 Brincar</button>
+      <button class="btn" id="sleepBtn" type="button">💤 Dormir</button>
+    </section>
+
+    <p class="log" id="logMessage">Bem-vindo! Cuide bem do seu Charflame.</p>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

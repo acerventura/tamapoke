@@ -1,0 +1,272 @@
+/* Estilos específicos do minijogo Tamagotchi — constrói em cima de shared/styles.css */
+
+.game {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.game-header {
+  text-align: center;
+}
+
+.back-link {
+  display: inline-block;
+  color: var(--color-text-dim);
+  text-decoration: none;
+  margin-bottom: var(--space-2);
+  font-size: 0.9rem;
+}
+.back-link:hover { color: var(--color-text); }
+
+.game-header h1 {
+  font-family: var(--font-display);
+  margin: 0;
+  font-size: 2rem;
+}
+
+.stage-label {
+  margin: var(--space-1) 0 0;
+  color: var(--color-accent);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Card do bichinho ---------- */
+
+.pet-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.pet-stage {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.pet {
+  width: 220px;
+  height: 220px;
+  overflow: visible;
+}
+
+.mood-caption {
+  margin: 0;
+  color: var(--color-text-dim);
+  font-size: 0.95rem;
+  min-height: 1.2em;
+  text-align: center;
+}
+
+/* Elementos base do SVG */
+.shadow { fill: rgba(0, 0, 0, 0.25); }
+.body { fill: var(--color-charmander); }
+.belly { fill: #ffd9b8; }
+.leg { fill: var(--color-charmander); }
+.head { fill: var(--color-charmander); }
+.cheek { fill: #ff9d6b; opacity: 0.7; }
+.eye { fill: #241a1a; }
+.eye-shine { fill: #ffffff; }
+.eyebrows { stroke: #241a1a; stroke-width: 3; stroke-linecap: round; fill: none; display: none; }
+.eyes-closed path,
+.eyes-sick path {
+  stroke: #241a1a;
+  stroke-width: 3;
+  stroke-linecap: round;
+  fill: none;
+}
+.mouth-happy,
+.mouth-neutral,
+.mouth-hungry,
+.mouth-sick {
+  stroke: #241a1a;
+  stroke-width: 3;
+  stroke-linecap: round;
+  fill: none;
+}
+.mouth-hungry { fill: #6b1f1f; }
+
+.tail { fill: var(--color-charmander-dark); }
+.flame-outer { fill: var(--color-accent); }
+.flame-inner { fill: #fff3c4; }
+
+.zzz {
+  font-family: var(--font-display);
+  font-size: 22px;
+  fill: var(--color-text-dim);
+  opacity: 0;
+}
+
+.sweat { fill: #7fd3ff; opacity: 0; }
+
+/* Visibilidade padrão dos grupos alternativos (controlada por estado abaixo) */
+.eyes-closed,
+.eyes-sick,
+.mouth-neutral,
+.mouth-hungry,
+.mouth-sick {
+  display: none;
+}
+.eyes-open,
+.mouth-happy {
+  display: block;
+}
+
+/* Animação sutil da chama sempre ativa (menos quando doente/dormindo) */
+.flame {
+  transform-origin: center;
+  animation: flicker 1.6s ease-in-out infinite;
+}
+@keyframes flicker {
+  0%, 100% { transform: translate(172px, 72px) scale(1); }
+  50% { transform: translate(172px, 70px) scale(1.08); }
+}
+
+/* respiração leve do corpo */
+.pet .body, .pet .belly, .pet .head {
+  transform-origin: 96px 120px;
+}
+.pet {
+  animation: breathe 3s ease-in-out infinite;
+  transform-origin: 100px 140px;
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.015); }
+}
+
+/* ---------- Estado: feliz (padrão) ---------- */
+.pet.state-happy .mouth-happy { display: block; }
+.pet.state-happy .eyes-open { display: block; }
+
+/* ---------- Estado: com fome ---------- */
+.pet.state-hungry .mouth-happy { display: none; }
+.pet.state-hungry .mouth-hungry { display: block; }
+.pet.state-hungry .eyebrows { display: block; }
+.pet.state-hungry .eyes-open { display: block; }
+
+/* ---------- Estado: cansado / dormindo ---------- */
+.pet.state-sleeping .mouth-happy,
+.pet.state-sleeping .eyes-open { display: none; }
+.pet.state-sleeping .eyes-closed,
+.pet.state-sleeping .mouth-neutral { display: block; }
+.pet.state-sleeping .zzz { opacity: 1; animation: floatZzz 2.4s ease-in-out infinite; }
+.pet.state-sleeping .flame { animation: none; opacity: 0.5; }
+.pet.state-sleeping .body,
+.pet.state-sleeping .head,
+.pet.state-sleeping .belly,
+.pet.state-sleeping .leg { filter: brightness(0.85); }
+
+@keyframes floatZzz {
+  0%, 100% { transform: translateY(0); opacity: 0.9; }
+  50% { transform: translateY(-6px); opacity: 0.5; }
+}
+
+/* ---------- Estado: doente ---------- */
+.pet.state-sick .mouth-happy,
+.pet.state-sick .eyes-open { display: none; }
+.pet.state-sick .eyes-sick,
+.pet.state-sick .mouth-sick { display: block; }
+.pet.state-sick .body,
+.pet.state-sick .head,
+.pet.state-sick .belly,
+.pet.state-sick .leg { filter: saturate(0.45) brightness(0.9); }
+.pet.state-sick .sweat { opacity: 1; animation: drip 1.8s ease-in infinite; }
+.pet.state-sick .flame { animation: none; opacity: 0.35; }
+.pet.state-sick { animation: wobble 2.5s ease-in-out infinite; }
+
+@keyframes drip {
+  0% { transform: translateY(0); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(14px); opacity: 0; }
+}
+@keyframes wobble {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(-1.5deg) scale(1.01); }
+}
+
+/* ---------- Stats ---------- */
+
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 40px;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.stat-row label {
+  font-size: 0.9rem;
+  color: var(--color-text-dim);
+}
+
+.bar-track {
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: var(--radius-sm);
+  height: 14px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: var(--radius-sm);
+  transition: width 0.3s ease, background 0.3s ease;
+  width: 100%;
+}
+
+.bar-fill.hunger { background: var(--color-success); }
+.bar-fill.energy { background: var(--color-squirtle); }
+.bar-fill.mood { background: var(--color-accent); }
+.bar-fill.age { background: var(--color-charmander); }
+
+.bar-fill.low { background: var(--color-danger); }
+
+.bar-value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+  color: var(--color-text-dim);
+}
+
+/* ---------- Ações ---------- */
+
+.actions {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.actions .btn {
+  flex: 1 1 120px;
+}
+
+.actions .btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.log {
+  text-align: center;
+  min-height: 1.4em;
+  color: var(--color-text-dim);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+@media (max-width: 420px) {
+  .stat-row { grid-template-columns: 70px 1fr 34px; }
+  .pet { width: 180px; height: 180px; }
+}

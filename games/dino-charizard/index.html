@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Charizard Dash — Pokegotchi</title>
+  <link rel="stylesheet" href="../../shared/styles.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-wrap">
+    <header class="game-header">
+      <a class="back-link" href="../../index.html">← Voltar ao hub</a>
+      <h1>Charizard Dash</h1>
+      <p class="subtitle">Bata as asas e desvie dos ataques!</p>
+    </header>
+
+    <div class="hud card">
+      <span class="hud-item">Pontos: <strong id="score">0</strong></span>
+      <span class="hud-item">Recorde: <strong id="highscore">0</strong></span>
+    </div>
+
+    <div class="canvas-wrap card">
+      <canvas id="game-canvas" width="800" height="450"></canvas>
+
+      <div id="start-overlay" class="overlay">
+        <h2>Charizard Dash</h2>
+        <p>Pressione <kbd>Espaço</kbd> / <kbd>↑</kbd> ou toque na tela para bater asas e subir.<br />
+           Desvie das criaturas e bolas de fogo que vêm da direita!</p>
+        <button id="start-btn" class="btn">Começar a voar</button>
+      </div>
+
+      <div id="gameover-overlay" class="overlay hidden">
+        <h2>Game Over!</h2>
+        <p>Pontuação final: <strong id="final-score">0</strong></p>
+        <p>Recorde: <strong id="final-highscore">0</strong></p>
+        <button id="restart-btn" class="btn">Voar de novo</button>
+      </div>
+    </div>
+
+    <p class="instructions">Controles: <kbd>Espaço</kbd>, <kbd>↑</kbd>, clique ou toque para subir. Solte para descer.</p>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

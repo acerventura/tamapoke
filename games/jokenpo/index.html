@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jokenpô — Pokegotchi</title>
+  <link rel="stylesheet" href="../../shared/styles.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="jk-page">
+    <header class="jk-header">
+      <a class="jk-back" href="../../index.html">&larr; Voltar ao hub</a>
+      <h1>Jokenpô</h1>
+      <p class="jk-subtitle">Pedra, Papel ou Tesoura — melhor de 5 vitórias</p>
+    </header>
+
+    <main class="jk-arena card">
+      <div class="jk-fighters">
+        <!-- Player: Charmander-like -->
+        <div class="jk-fighter" id="player-fighter">
+          <div class="jk-bubble" id="player-bubble">?</div>
+          <div class="jk-monster jk-charmander" id="player-monster">
+            <div class="jk-tail">
+              <div class="jk-flame"></div>
+            </div>
+            <div class="jk-body">
+              <div class="jk-belly"></div>
+              <div class="jk-eyes">
+                <div class="jk-eye"></div>
+                <div class="jk-eye"></div>
+              </div>
+            </div>
+          </div>
+          <span class="jk-label">Você</span>
+        </div>
+
+        <div class="jk-vs">VS</div>
+
+        <!-- CPU: Squirtle-like -->
+        <div class="jk-fighter" id="cpu-fighter">
+          <div class="jk-bubble" id="cpu-bubble">?</div>
+          <div class="jk-monster jk-squirtle" id="cpu-monster">
+            <div class="jk-shell"></div>
+            <div class="jk-body">
+              <div class="jk-belly"></div>
+              <div class="jk-eyes">
+                <div class="jk-eye"></div>
+                <div class="jk-eye"></div>
+              </div>
+            </div>
+          </div>
+          <span class="jk-label">CPU</span>
+        </div>
+      </div>
+
+      <p class="jk-round-message" id="round-message">Escolha sua jogada!</p>
+
+      <div class="jk-scoreboard">
+        <div class="jk-score jk-score-player">
+          <span class="jk-score-label">Você</span>
+          <span class="jk-score-value" id="player-score">0</span>
+        </div>
+        <div class="jk-score jk-score-round">
+          <span class="jk-score-label">Rodada</span>
+          <span class="jk-score-value" id="round-number">1</span>
+        </div>
+        <div class="jk-score jk-score-cpu">
+          <span class="jk-score-label">CPU</span>
+          <span class="jk-score-value" id="cpu-score">0</span>
+        </div>
+      </div>
+
+      <div class="jk-controls" id="controls">
+        <button class="btn jk-move-btn" data-move="pedra">
+          <span class="jk-move-icon">🪨</span>
+          <span>Pedra</span>
+        </button>
+        <button class="btn jk-move-btn" data-move="papel">
+          <span class="jk-move-icon">📄</span>
+          <span>Papel</span>
+        </button>
+        <button class="btn jk-move-btn" data-move="tesoura">
+          <span class="jk-move-icon">✂️</span>
+          <span>Tesoura</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Result overlay -->
+    <div class="jk-overlay" id="result-overlay">
+      <div class="jk-result-card card">
+        <h2 id="result-title">Fim de jogo!</h2>
+        <p id="result-message">Resultado da partida</p>
+        <button class="btn" id="play-again-btn">Jogar novamente</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
