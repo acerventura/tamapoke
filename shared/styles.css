@@ -1,30 +1,61 @@
-/* Design tokens provisórios do Pokegotchi — a ser refinado pelo agente de design system.
-   Os 3 jogos devem importar este arquivo para manter uma base visual mínima consistente. */
+/* ==========================================================================
+   Pokegotchi — Design System
+   ==========================================================================
+   Fonte única de tokens visuais (cor, tipografia, espaçamento, raio, sombra)
+   e componentes base compartilhados pelo hub e pelos 3 minijogos.
+
+   Regra para novos jogos/telas:
+   1. Importe este arquivo ANTES do CSS específico do jogo.
+   2. Use as variáveis abaixo em vez de valores soltos (hex, px de margem etc.).
+   3. Não renomeie tokens existentes — tamagotchi, jokenpo e dino-charizard
+      já dependem desses nomes. Adicione novos tokens em vez de substituir.
+   4. Prefixe classes específicas do seu jogo (ex.: "jk-" no Jokenpô) para
+      não colidir com o CSS de outro jogo.
+   ========================================================================== */
+
 :root {
+  /* Cor — superfícies e texto */
   --color-bg: #1e1b2e;
   --color-surface: #2a2640;
+  --color-surface-alt: #342f4e;
+  --color-border: rgba(245, 240, 255, 0.12);
   --color-text: #f5f0ff;
   --color-text-dim: #b8aed6;
+
+  /* Cor — criaturas (identidade visual de cada monstrinho) */
   --color-charmander: #ff7a3d;
   --color-charmander-dark: #d9531a;
   --color-squirtle: #4fb0e8;
+  --color-squirtle-dark: #2f86bd;
   --color-charizard: #ff5a3c;
+
+  /* Cor — feedback semântico */
   --color-accent: #ffcf4d;
   --color-danger: #ff4d6d;
   --color-success: #4dd68a;
 
+  /* Tipografia */
   --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Trebuchet MS", var(--font-body);
 
+  /* Raio de borda */
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-lg: 20px;
 
+  /* Espaçamento (escala 4px) */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 16px;
   --space-4: 24px;
   --space-5: 40px;
+
+  /* Elevação */
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.32);
+
+  /* Camadas (overlays de resultado/game over) */
+  --z-overlay: 10;
 }
 
 * { box-sizing: border-box; }
@@ -35,6 +66,16 @@ body {
   color: var(--color-text);
   font-family: var(--font-body);
 }
+
+a { color: inherit; }
+
+/* Anel de foco visível para navegação por teclado, sem poluir o clique com mouse */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Botões ---------- */
 
 .btn {
   font-family: var(--font-display);
@@ -52,8 +93,37 @@ body {
 .btn:hover { background: var(--color-charmander-dark); }
 .btn:active { transform: scale(0.97); }
 
+/* Ação secundária (ex.: "cancelar", "voltar") — contorno em vez de preenchido */
+.btn-secondary {
+  background: transparent;
+  color: var(--color-text);
+  border: 2px solid var(--color-border);
+}
+.btn-secondary:hover { background: var(--color-surface-alt); }
+
+/* Ação de baixa ênfase, só texto (ex.: link secundário dentro de um card) */
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-dim);
+  padding: var(--space-2) var(--space-3);
+}
+.btn-ghost:hover { color: var(--color-text); background: transparent; }
+
+/* ---------- Superfícies ---------- */
+
 .card {
   background: var(--color-surface);
   border-radius: var(--radius-lg);
   padding: var(--space-4);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Container de página centralizado, para novas telas que não tenham layout próprio ainda */
+.page-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-3) var(--space-5);
 }
